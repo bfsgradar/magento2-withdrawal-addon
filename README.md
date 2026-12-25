@@ -18,6 +18,8 @@ bin/magento setup:upgrade
 
 Composer installiert das Modul von Zwernemann mit. Im Produktivmodus danach `setup:di:compile` und `setup:static-content:deploy de_DE`, zum Schluss `cache:flush`.
 
+**Sie nutzen die Abspaltung `run-as-root/module-withdrawal`?** Composer lehnt das Zusatzmodul dann ab, weil es das Original verlangt. Kopieren Sie stattdessen die Dateien nach `app/code/Bfsgradar/WithdrawalAddon/`. Formular, Templates und Konfiguration von 1.9.6-p1 sind mit dem Original 1.9.6 identisch (Quelltext am 25.12.2026 verglichen, nicht im Shop getestet).
+
 Entfernen: `bin/magento module:disable Bfsgradar_WithdrawalAddon`, dann `composer remove bfsgradar/module-withdrawal-addon` und `setup:upgrade`. Das Zusatzmodul legt keine Daten an.
 
 ## Das bleibt von Hand
@@ -33,4 +35,4 @@ Getestet am 25.12.2026 mit Mage-OS, PHP 8.3, Luma und Modul 1.9.6. Zuerst in ein
 
 ## English
 
-Add-on for the free EU withdrawal button module [zwernemann/module-withdrawal](https://github.com/Zwernemann/magento2-withdrawl) (Magento 2 / Mage-OS). It adds a footer link to the guest form, lets logged-in customers withdraw from guest orders, and gives the partial-withdrawal fields accessible names. It does not modify the original module. Tested with Luma, not with Hyvä. The footer label is German; change it in `view/frontend/layout/default.xml` or translate “Vertrag widerrufen” in your theme. Not legal advice.
+Add-on for the free EU withdrawal button module [zwernemann/module-withdrawal](https://github.com/Zwernemann/magento2-withdrawl) (Magento 2 / Mage-OS). It adds a footer link to the guest form, lets logged-in customers withdraw from guest orders, and gives the partial-withdrawal fields accessible names. It does not modify the original module. Tested with Luma, not with Hyvä. If you use the fork `run-as-root/module-withdrawal`, Composer refuses this add-on; copy the files to `app/code/Bfsgradar/WithdrawalAddon/` instead (source compared, not tested in a shop). The footer label is German; change it in `view/frontend/layout/default.xml` or translate “Vertrag widerrufen” in your theme. Not legal advice.
